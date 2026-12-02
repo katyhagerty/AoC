@@ -7,6 +7,7 @@ Created on Wed Dec  2 11:52:48 2026
 
 import time
 import timeit
+import collections 
 
 def read_input(path):
     with open(path, 'r') as file:
@@ -63,6 +64,35 @@ def find_distance(program):
         distance += new_step
         
     return distance
+
+def rearrange(program):
+    
+    ideal = 'rvbgyo'
+    transitions = ''
+    key = {'r': 0,
+            'o': 1, 
+            'y': 2, 
+            'g': 3,
+            'b': 4,
+            'v': 5,
+        }
+    program = 'r' + program
+    counts = collections.Counter(program)
+    distance = 0
+    
+    for color in ideal:
+        step = counts.get(color, 0)
+        
+        if step > 0:
+            distance += (counts.get(color,0) - 1) * 6
+            transitions = color + transitions
+    
+    for ind, color in enumerate(transitions[:1]):
+        end = transitions[ind + 1]
+        distance += key[end] - key[start]
+        
+    return distance
+    
 
 if __name__ == '__main__':
     program = read_input(r'.\day2_input.txt')
