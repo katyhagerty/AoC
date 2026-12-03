@@ -85,21 +85,31 @@ def rearrange(program):
         
         if step > 0:
             distance += (counts.get(color,0) - 1) * 6
-            transitions = color + transitions
+            transitions = transitions + color
     
-    for ind, color in enumerate(transitions[:1]):
+    for ind, start in enumerate(transitions[:-1]):
         end = transitions[ind + 1]
-        distance += key[end] - key[start]
+        step = key[end] - key[start]
+        if step < 0:
+            step += 6
+        distance += step 
         
     return distance
     
 
 if __name__ == '__main__':
-    program = read_input(r'.\day2_input.txt')
+    program = read_input(r'./day2_input.txt')
+    
+    # start = time.perf_counter()
+    # print(find_distance(program))
+    # total_time = timeit.timeit(lambda: find_distance(program), number=1000)
+    # end = time.perf_counter()
+    
+    # print(f"Elapsed time: {total_time:.8f} seconds")
     
     start = time.perf_counter()
-    print(find_distance(program))
-    total_time = timeit.timeit(lambda: find_distance(program), number=1000)
+    print(rearrange(program))
+    total_time = timeit.timeit(lambda: rearrange(program), number=1000)
     end = time.perf_counter()
     
     print(f"Elapsed time: {total_time:.8f} seconds")
