@@ -12,6 +12,11 @@ def read_input(path):
        inputs = file.readlines()
     return [i.strip() for i in inputs]
 
+def read_input_part2(path):
+    with open(path, 'r') as file:
+        inputs = file.read()
+    return inputs
+
 def valid_sub(rel_ind,n):
     sub = ['?'] * n
     for letter, ind in set(rel_ind):
@@ -51,10 +56,12 @@ def main(line):
 
 if __name__ == '__main__':
     inputs = read_input('day4_input.txt')
-    total = 0
-    for line in inputs:
-        instructions = main(line)
-        total += instructions
-        print(f'{line} {instructions}')
+    inputs = ''.join(inputs)
+    total = main(inputs)
+    # total = 0
+    # for line in inputs:
+    #     instructions = main(line)
+    #     total += instructions
+    #     print(f'{line} {instructions}')
         
     print(total)
