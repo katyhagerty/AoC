@@ -12,42 +12,39 @@ def read_input(path):
        inputs = file.readlines()
     return [i.strip() for i in inputs]
 
-# def make_substrings(length, line):
-#     subs = []
-#     for (len(line) / length)
+def valid_sub(rel_ind,n):
+    sub = ['?'] * n
+    for letter, ind in set(rel_ind):
+        if sub[ind] == '?':
+            sub[ind] = letter
+        else:
+            return False
+    return True
 
 def main(line):
     total = 0
+        
+    # if '?' in line:
+        
+    if set(line) == {'?'}:
+        return 1
     
-    # for line in inputs:
-    #     letters = set(line.split())
-    #     for n in range(len(letters) + 1, len(line)):
-    #         subs = [line[i:i+n] for i in range(0, len(line), n)]
-    #         for s in subs:
-    #             re.findall('\w', s)
+    letters_ind = [[i.group(), i.start()] for i in re.finditer('\w', line)]
     
+    unique_letters = set(re.findall('\w', line))
+    
+    for n in range(len(unique_letters), len(line) + 1):
+        sub = ['?'] * n
         
-    if '?' in line:
+        # Index of letter when line is split into substrings of len n
+        rel_ind = [(i[0], i[1] % n) for i in letters_ind]
         
-        if set(line) == {'?'}:
-            return 1
-        
-        letters_ind = [[i.group(), i.start()] for i in re.finditer('\w', line)]
-        
-        unique_letters = set(re.findall('\w', line))
-        
-        for n in range(len(unique_letters), len(line)):
-            
-            # Index of letter when line is split into substrings of len n
-            rel_ind = [[i[0], i[1] % n] for i in letters_ind]
-            ind = [i[1] for i in list(set(rel_ind))]
-            
-            # Looking for case where substrings don't have different letters at same index
-            if len(set(ind)) == len(ind):
-                return n                
+        # return n
+        if valid_sub(rel_ind, n):
+            return n             
     
     else:
-        total += len(set(line))
+        total += len(line)
                 
     return total
 
