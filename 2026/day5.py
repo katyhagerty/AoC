@@ -14,39 +14,61 @@ def read_input(path):
        inputs = file.readline()
     return inputs.split()
 
+def find_no(button, no):
+    if re.match('\[\d\]',button):
+        number = re.search('\[(\d)\]', button).group(1)
+        no = no + number
+        
+    elif re.match('\[\*\d\]', button):
+        number = re.search('\[\*(\d)\]', button).group(1)
+        no = str(int(no) * int(number))
+        
+    elif re.match('\[\/\d\]', button):
+        number = re.search('\[\/(\d)\]', button).group(1)
+        no = str(int(no) // int(number))
+        
+    elif re.match('\[\d\-\>\d\]', button):
+        old = re.search('\[(\d)\-\>(\d)\]', button).group(1)
+        new = re.search('\[(\d)\-\>(\d)\]', button).group(2)
+        no = no.replace(old, new)
+        
+    elif re.match('\[oct\]',button):
+        no = f'{int(no):o}'
+        
+    elif button == '[bksp]':
+        if len(no) == 1:
+            no = str(0)
+        else:
+            no = no[:-1]
+            
+    return no
+
 def main(buttons):
     
-    combos = itertools.product(buttons, 3)
+    combos = itertools.product(buttons, repeat=3)
     
     all_no= []
     for combo in combos:
         no = '0'
         for button in combo:
-            if re.match('\[\d\]',button):
-                number = re.search('\[(\d)\]', button).group(1)
-                no = no + number
+            no = find_no(button,no)
                 
-            elif re.match('\[\*\d\]', button):
-                number = re.search('\[\*(\d)\]', button).group(1)
-                no = str(int(no) * int(number))
-                
-            elif re.match('\[\/\d\]', button):
-                number = re.search('\[\/(\d)\]', button).group(1)
-                no = str(int(no) // int(number))
-                
-            elif re.match('\[\d\-\>\d\]', button):
-                old = re.search('\[(\d)\-\>(\d)\]', button).group(1)
-                new = re.search('\[(\d)\-\>(\d)\]', button).group(2)
-                no = no.replace(old, new)
-                
-            elif re.match('\[oct\]',button):
-                no = f'{int(no):o}'
-                
-            elif button == '[bksp]':
-                if len(no) == 1:
-                    no = str(0)
-                else:
-                    no = no[:-1]
+        print(f'{no}: {combo}')
+        all_no.append(int(no))
+        
+    return sum(set(all_no))
+
+def part2(buttons):
+    
+    combos = itertools.product(buttons, repeat=len(buttons))
+    
+    all_no= []
+    for combo in combos:
+        no = '0'
+        for button in combo:
+            new_no = find_no(button,no)
+            if len(new_no) <= 4:
+                no = new_no
                 
         print(f'{no}: {combo}')
         all_no.append(int(no))
@@ -55,6 +77,7 @@ def main(buttons):
 
 if __name__ == '__main__':
     buttons = read_input('day5_inputs.txt')
-    print(main(buttons))
+    # print(main(buttons))
+    print(part2(buttons))
                 
             
