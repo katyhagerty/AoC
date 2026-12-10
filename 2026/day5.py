@@ -53,31 +53,34 @@ def main(buttons):
         for button in combo:
             no = find_no(button,no)
                 
-        print(f'{no}: {combo}')
+        # print(f'{no}: {combo}')
         all_no.append(int(no))
         
-    return sum(set(all_no))
-
+    return set(all_no)
+    
 def part2(buttons):
     
-    combos = itertools.product(buttons, repeat=len(buttons))
-    
-    all_no= []
-    for combo in combos:
-        no = '0'
-        for button in combo:
-            new_no = find_no(button,no)
-            if len(new_no) <= 4:
-                no = new_no
-                
-        print(f'{no}: {combo}')
-        all_no.append(int(no))
+    # def check(i):
+    #     if len(i) > 4:
+    #         return True
         
-    return sum(set(all_no))
+    #     else:
+    #         check(i)
+    
+    all_no = list(main(buttons))
+    for i in range(0,10000):
+        if i not in all_no:
+            for button in buttons:
+                new_no = find_no(button, str(i))
+                if len(new_no) <= 4 and new_no not in all_no: 
+                    all_no.append(new_no)
+                    
+    return sum([int(i) for i in all_no])
 
 if __name__ == '__main__':
     buttons = read_input('day5_inputs.txt')
-    # print(main(buttons))
+    # total = sum(main(buttons))
+    # print(total)
     print(part2(buttons))
                 
             
