@@ -65,35 +65,75 @@ def main(inputs):
             return True
         return False
     
+    def find_neighbors(i,j):
+        neighbors = [(i, j - 1),
+                     (i, j + 1),
+                     (i - 1, j),
+                     (i + 1, j)
+                    ]
+        matches = []
+        for x,y in neighbors:
+            if x < 0 or y < 0:
+                continue
+            elif x >= len(puzzle) or y >= len(puzzle):
+                continue
+            else:
+                val = puzzle[x][y]
+                if val.is_integer(): 
+                    # val = connections[puzzle[x][y]]
+                    matches.append(puzzle[x][y])
+                
+        return matches
+                
+                
     # corners, edges, middle = sort_lights(inputs)
     connections = find_connections(inputs)
     corners, edges, middle = sort_lights(connections)
     length = int((len(corners) + len(edges) + len(middle))**(0.5))
     
-    puzzle = np.empty((length,length))
-    puzzle[0][0] = list(corners.keys())[0]
+    # puzzle = np.empty((length,length))
+    puzzle =  [['.'] * length] * length
+    start = list(corners.keys())[0]
+    puzzle[0][0] = start
+    edge1, edge2 = corners[start]
+    puzzle[0][1] = edge1
+    puzzle[1][0] = edge2
+    
+    corners.pop(start)
+    edges[edge1].remove(start)
+    edges[edge2].remove(start)
     
     for i in range(0, length):
         for j in range(0, length):
-            if i == 0 and j == 0:
-                # corner, edges = corners.popitem()
-                # n = edges[0]
-                pass
-            
+            # if i == 0 and j == 0:
+            #     # corner, edges = corners.popitem()
+            #     # n = edges[0]
+            #     pass
+            if puzzle[i][j].is_integer():
+                break
             # corners
             elif is_corner(i,j):
                 neighbors = find_neighbors(i,j)
-                candidates = edges[neighbor]
-                for c in candiates:
-                    if c in list(edges.keys()):
-                        
+                candidates = edges[neighbors[0]]
+                for c in candidates:
+                    if c in list(corners.keys()):
+                       puzzle[i][j] == c
             elif is_edge(i,j):
-                pass
+                neighbors = find_neighbors(i,j)
+                match = set(neighbors).union(set(list(edges.keys())))
+                puzzle[i][j] = match
             else:
-                pass
+                a,b = find_neighbors(i,j)
+                match1 = connections(a)
+                match2 = connections(b)
+                match = set(match1).intersection(set(match2))
+                puzzle[i][j] = match
                 
         
 
 if __name__ == '__main__':
-    inputs = read_input('day6_inputs.txt')
-    print(main(inputs))
+    # inputs = read_input('day6_inputs.txt')
+    test1 = ['7-8', '6-9,8', '1-4,6', '5-7,6,2', '9-2,4', '3-1', '8-3']
+    
+    # inputs = read_input(test1)
+    print(main(test1))
