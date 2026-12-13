@@ -5,7 +5,7 @@ Created on Wed Dec  9 13:17:14 2026
 @author: ap572e
 """
 import re
-import numpy as np
+# import numpy as np
 
 def read_input(path):
     with open(path, 'r') as file:
@@ -44,7 +44,7 @@ def find_connections(inputs):
             if c not in connections.keys():
                 connections[c] = [light]
             else:
-                print(f'{c} {light}')
+                # print(f'{c} {light}')
                 connections[c].append(light)
         
     return connections
@@ -79,11 +79,17 @@ def main(inputs):
                 continue
             else:
                 val = puzzle[x][y]
-                if val.is_integer(): 
+                if val is not None: 
                     # val = connections[puzzle[x][y]]
                     matches.append(puzzle[x][y])
                 
         return matches
+
+    def scrub(match):
+        for k,v in connections.items():
+            if match in v:
+                v.remove(match)
+        
                 
                 
     # corners, edges, middle = sort_lights(inputs)
@@ -92,16 +98,21 @@ def main(inputs):
     length = int((len(corners) + len(edges) + len(middle))**(0.5))
     
     # puzzle = np.empty((length,length))
-    puzzle =  [['.'] * length] * length
+    # puzzle =  [['.'] * length] * length
+    puzzle = [[None for _ in range(length)] for _ in range(length)]
     start = list(corners.keys())[0]
     puzzle[0][0] = start
     edge1, edge2 = corners[start]
     puzzle[0][1] = edge1
     puzzle[1][0] = edge2
+
+    scrub(start)
+    scrub(edge1)
+    scrub(edge2)
     
-    corners.pop(start)
-    edges[edge1].remove(start)
-    edges[edge2].remove(start)
+    # corners.pop(start)
+    # edges[edge1].remove(start)
+    # edges[edge2].remove(start)
     
     for i in range(0, length):
         for j in range(0, length):
@@ -109,31 +120,44 @@ def main(inputs):
             #     # corner, edges = corners.popitem()
             #     # n = edges[0]
             #     pass
-            if puzzle[i][j].is_integer():
-                break
+            if puzzle[i][j] is not None:
+                continue
             # corners
             elif is_corner(i,j):
                 neighbors = find_neighbors(i,j)
                 candidates = edges[neighbors[0]]
-                for c in candidates:
-                    if c in list(corners.keys()):
-                       puzzle[i][j] == c
+                for match in candidates:
+                    if match in list(corners.keys()):
+                    #    puzzle[i].insert(j,c)
+                        puzzle[i][j] = match
             elif is_edge(i,j):
-                neighbors = find_neighbors(i,j)
-                match = set(neighbors).union(set(list(edges.keys())))
+                # neighbors = find_neighbors(i,j)
+                # match = set(neighbors).intersection(set(list(edges.keys())))
+                a,b = find_neighbors(i,j)
+                match1 = connections[a]
+                match2 = connections[b]
+                match = set(match1).intersection(set(match2))
+                match = list(match)[0]
                 puzzle[i][j] = match
+                # puzzle[i].insert(j,match)
             else:
                 a,b = find_neighbors(i,j)
-                match1 = connections(a)
-                match2 = connections(b)
+                match1 = connections[a]
+                match2 = connections[b]
                 match = set(match1).intersection(set(match2))
+                match = list(match)[0]
                 puzzle[i][j] = match
+                # puzzle[i].insert(j,list(match)[0])
+            
+            scrub(match)
+
+    middle = (length - 1) // 2
+    return puzzle[middle][middle]
                 
         
 
 if __name__ == '__main__':
-    # inputs = read_input('day6_inputs.txt')
-    test1 = ['7-8', '6-9,8', '1-4,6', '5-7,6,2', '9-2,4', '3-1', '8-3']
-    
-    # inputs = read_input(test1)
-    print(main(test1))
+    inputs = read_input('day6_inputs.txt')
+    print(main(inputs))
+    # test1 = ['7-8', '6-9,8', '1-4,6', '5-7,6,2', '9-2,4', '3-1', '8-3']
+    # print(main(test1))
