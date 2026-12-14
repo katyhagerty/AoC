@@ -94,11 +94,9 @@ def main(inputs):
                 
     # corners, edges, middle = sort_lights(inputs)
     connections = find_connections(inputs)
-    corners, edges, middle = sort_lights(connections)
-    length = int((len(corners) + len(edges) + len(middle))**(0.5))
+    corners, edges, _ = sort_lights(connections)
+    length = int(len(connections)**(0.5))
     
-    # puzzle = np.empty((length,length))
-    # puzzle =  [['.'] * length] * length
     puzzle = [[None for _ in range(length)] for _ in range(length)]
     start = list(corners.keys())[0]
     puzzle[0][0] = start
@@ -110,29 +108,19 @@ def main(inputs):
     scrub(edge1)
     scrub(edge2)
     
-    # corners.pop(start)
-    # edges[edge1].remove(start)
-    # edges[edge2].remove(start)
-    
     for i in range(0, length):
         for j in range(0, length):
-            # if i == 0 and j == 0:
-            #     # corner, edges = corners.popitem()
-            #     # n = edges[0]
-            #     pass
             if puzzle[i][j] is not None:
                 continue
+            
             # corners
             elif is_corner(i,j):
                 neighbors = find_neighbors(i,j)
                 candidates = edges[neighbors[0]]
                 for match in candidates:
                     if match in list(corners.keys()):
-                    #    puzzle[i].insert(j,c)
                         puzzle[i][j] = match
             elif is_edge(i,j):
-                # neighbors = find_neighbors(i,j)
-                # match = set(neighbors).intersection(set(list(edges.keys())))
                 neighbors = find_neighbors(i,j)
                 if len(neighbors) == 1:
                     candidates = connections[neighbors[0]]
@@ -146,7 +134,6 @@ def main(inputs):
                     match = set(match1).intersection(set(match2))
                     match = list(match)[0]
                 puzzle[i][j] = match
-                # puzzle[i].insert(j,match)
             else:
                 a,b = find_neighbors(i,j)
                 match1 = connections[a]
@@ -154,14 +141,13 @@ def main(inputs):
                 match = set(match1).intersection(set(match2))
                 match = list(match)[0]
                 puzzle[i][j] = match
-                # puzzle[i].insert(j,list(match)[0])
             
             scrub(match)
 
-    middle = (length - 1) // 2
-    return puzzle[middle][middle], puzzle
+    center = (length - 1) // 2
+    return puzzle[center][center], puzzle
                 
-def part2(puzzle, coords):
+def part2(puzzle, coords, value):
     
     def find_ij(value,puzzle):
         for i in range(len(puzzle)):
@@ -180,26 +166,25 @@ def part2(puzzle, coords):
             return puzzle, find_offset(a,puzzle)
         else:
             puzzle = np.rot90(puzzle)
-            # return part2(puzzle, coords)
             return find_orientation(puzzle,coords)
         
     _, puzzle = main(puzzle)
     puzzle = np.array(puzzle)
     puzzle, offset = find_orientation(puzzle,coords)
-    return puzzle, offset
-    # i,j = find_ij(2026)
-    # x,y = offset
-    # return i + x, j + y
+    x, y = offset
+    i, j = find_ij(value, puzzle)
+    
+    return i + x, j + y
 
 if __name__ == '__main__':
     # inputs = read_input('day6_inputs.txt')
     # print(main(inputs))
     test1 = ['7-8', '6-9,8', '1-4,6', '5-7,6,2', '9-2,4', '3-1', '8-3']
-    # print(main(test1))
-    coords = {
-        1: (11,20),
-        2: (10,22),
-        3: (12,20)
-        }
+    print(main(test1))
+    # coords = {
+    #     1: (11,20),
+    #     2: (10,22),
+    #     3: (12,20)
+    #     }
     
-    puzzle, offset = part2(test1, coords)
+    # i,j = part2(test1, coords, 7)
