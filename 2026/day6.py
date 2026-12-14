@@ -5,7 +5,7 @@ Created on Wed Dec  9 13:17:14 2026
 @author: ap572e
 """
 import re
-# import numpy as np
+import numpy as np
 
 def read_input(path):
     with open(path, 'r') as file:
@@ -159,42 +159,38 @@ def main(inputs):
             scrub(match)
 
     middle = (length - 1) // 2
-    return puzzle[middle][middle]
+    return puzzle[middle][middle], puzzle
                 
 def part2(puzzle, coords):
     
     def find_ij(value):
-        for i in len(puzzle):
-            for j in len(puzzle[0]):
+        for i in range(len(puzzle)):
+            for j in range(len(puzzle[0])):
                 if puzzle[i][j] == value:
                     return i,j
+                
+    def find_offset(value):
+        i,j = find_ij(value)
+        x,y = coords[value]
+        return (x-i, y-j)
+    
+    def find_orientation(puzzle, coords):
+        a,b,c = coords.keys()
+        if find_offset(a) == find_offset(b) == find_offset(c):
+            return puzzle, find_offset(a)
+        else:
+            return part2(np.rot90(puzzle), coords)
+        
+    _, puzzle = main(puzzle)
+    puzzle = np.array(puzzle)
+    puzzle, offset = find_orientation(puzzle,coords)
+    return puzzle, offset
+    # i,j = find_ij(2026)
+    # x,y = offset
+    # return i + x, j + y
     
     
-    a,b,c  = coords.keys()
-    ax, ay = coords[a]
-    bx,by = coords[b]
-    cx,cy = coords[c]
-    
-    i, j = find_ij(a)
-    
-    offset_x = ax - i
-    offset_y = ay - j
-    
-    bi,bj = find_ij(b)
-    ci,cj = find_ij(c)
-    
-    if find_offset(a) == find_offset(b) == find_offset(c):
-        return puzzle
-    else:
-        return part(puzzle.rot90, coords)
-    
-    
-    
-    
-    
-    
-    
-    
+
                     
     
         
@@ -204,4 +200,11 @@ if __name__ == '__main__':
     # inputs = read_input('day6_inputs.txt')
     # print(main(inputs))
     test1 = ['7-8', '6-9,8', '1-4,6', '5-7,6,2', '9-2,4', '3-1', '8-3']
-    print(main(test1))
+    # print(main(test1))
+    coords = {
+        1: (11,20),
+        2: (10,22),
+        3: (12,20)
+        }
+    
+    part2(test1, coords)
