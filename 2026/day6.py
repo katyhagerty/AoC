@@ -133,11 +133,18 @@ def main(inputs):
             elif is_edge(i,j):
                 # neighbors = find_neighbors(i,j)
                 # match = set(neighbors).intersection(set(list(edges.keys())))
-                a,b = find_neighbors(i,j)
-                match1 = connections[a]
-                match2 = connections[b]
-                match = set(match1).intersection(set(match2))
-                match = list(match)[0]
+                neighbors = find_neighbors(i,j)
+                if len(neighbors) == 1:
+                    candidates = connections[neighbors[0]]
+                    for c in candidates:
+                        if c in list(edges.keys()):
+                            match = c
+                elif len(neighbors) > 1:
+                    a,b = find_neighbors(i,j)
+                    match1 = connections[a]
+                    match2 = connections[b]
+                    match = set(match1).intersection(set(match2))
+                    match = list(match)[0]
                 puzzle[i][j] = match
                 # puzzle[i].insert(j,match)
             else:
@@ -154,10 +161,12 @@ def main(inputs):
     middle = (length - 1) // 2
     return puzzle[middle][middle]
                 
+def part2(puzzle, coords):
+    
         
 
 if __name__ == '__main__':
-    inputs = read_input('day6_inputs.txt')
-    print(main(inputs))
-    # test1 = ['7-8', '6-9,8', '1-4,6', '5-7,6,2', '9-2,4', '3-1', '8-3']
-    # print(main(test1))
+    # inputs = read_input('day6_inputs.txt')
+    # print(main(inputs))
+    test1 = ['7-8', '6-9,8', '1-4,6', '5-7,6,2', '9-2,4', '3-1', '8-3']
+    print(main(test1))
