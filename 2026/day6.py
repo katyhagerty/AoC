@@ -163,6 +163,41 @@ def main(inputs):
                 
 def part2(puzzle, coords):
     
+    def find_ij(value):
+        for i in len(puzzle):
+            for j in len(puzzle[0]):
+                if puzzle[i][j] == value:
+                    return i,j
+    
+    
+    a,b,c  = coords.keys()
+    ax, ay = coords[a]
+    bx,by = coords[b]
+    cx,cy = coords[c]
+    
+    i, j = find_ij(a)
+    
+    offset_x = ax - i
+    offset_y = ay - j
+    
+    bi,bj = find_ij(b)
+    ci,cj = find_ij(c)
+    
+    if find_offset(a) == find_offset(b) == find_offset(c):
+        return puzzle
+    else:
+        return part(puzzle.rot90, coords)
+    
+    
+    
+    
+    
+    
+    
+    
+                    
+    
+        
         
 
 if __name__ == '__main__':
