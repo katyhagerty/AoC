@@ -163,23 +163,25 @@ def main(inputs):
                 
 def part2(puzzle, coords):
     
-    def find_ij(value):
+    def find_ij(value,puzzle):
         for i in range(len(puzzle)):
             for j in range(len(puzzle[0])):
                 if puzzle[i][j] == value:
                     return i,j
                 
-    def find_offset(value):
-        i,j = find_ij(value)
+    def find_offset(value,puzzle):
+        i,j = find_ij(value,puzzle)
         x,y = coords[value]
         return (x-i, y-j)
     
     def find_orientation(puzzle, coords):
         a,b,c = coords.keys()
-        if find_offset(a) == find_offset(b) == find_offset(c):
-            return puzzle, find_offset(a)
+        if find_offset(a,puzzle) == find_offset(b,puzzle) == find_offset(c,puzzle):
+            return puzzle, find_offset(a,puzzle)
         else:
-            return part2(np.rot90(puzzle), coords)
+            puzzle = np.rot90(puzzle)
+            # return part2(puzzle, coords)
+            return find_orientation(puzzle,coords)
         
     _, puzzle = main(puzzle)
     puzzle = np.array(puzzle)
@@ -188,13 +190,6 @@ def part2(puzzle, coords):
     # i,j = find_ij(2026)
     # x,y = offset
     # return i + x, j + y
-    
-    
-
-                    
-    
-        
-        
 
 if __name__ == '__main__':
     # inputs = read_input('day6_inputs.txt')
@@ -207,4 +202,4 @@ if __name__ == '__main__':
         3: (12,20)
         }
     
-    part2(test1, coords)
+    puzzle, offset = part2(test1, coords)
