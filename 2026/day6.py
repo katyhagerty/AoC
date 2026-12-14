@@ -137,6 +137,18 @@ def main(inputs):
             scrub(match)
 
     center = (length - 1) // 2
+    
+    # check puzzle
+    connections = find_connections(inputs)
+
+    for i in range(0,length):
+        for j in range(0, length):
+            neighbors = find_neighbors(i,j)
+            check = connections[puzzle[i][j]]
+            if set(neighbors) != set(check):
+                print(i,j)
+    
+    
     return puzzle[center][center], puzzle
     # return puzzle[center][center]
                 
@@ -160,10 +172,14 @@ def part2(puzzle, coords, value):
         else:
             puzzle = np.rot90(puzzle)
             return find_orientation(puzzle,coords)
+        # return False
         
     _, puzzle = main(puzzle)
     puzzle = np.array(puzzle)
-    puzzle, offset = find_orientation(puzzle,coords)
+    
+    puzzle, offset = find_orientation(puzzle.T,coords)
+        
+    
     x, y = offset
     i, j = find_ij(value, puzzle)
     
@@ -171,7 +187,7 @@ def part2(puzzle, coords, value):
 
 if __name__ == '__main__':
     inputs = read_input('day6_inputs.txt')
-    center, puzzle = main(inputs)
+    # center, puzzle = main(inputs)
     # test1 = ['7-8', '6-9,8', '1-4,6', '5-7,6,2', '9-2,4', '3-1', '8-3']
     # print(main(test1))
     # coords = {
@@ -180,9 +196,9 @@ if __name__ == '__main__':
     #     3: (12,20)
     #     }
     
-    # coords = {
-    #     1: (47,30),
-    #     2: (29,59),
-    #     3: (56,35)
-    #     }
-    # i,j = part2(inputs, coords, 2026)
+    coords = {
+        1: (47,30),
+        2: (29,59),
+        3: (56,35)
+        }
+    i,j = part2(inputs, coords, 2026)
