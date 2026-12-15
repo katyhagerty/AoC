@@ -57,25 +57,59 @@ def main(buttons):
         all_no.append(int(no))
         
     return set(all_no)
+
+
+'''
+def solve_backtracking(candidates):
+    results = []
+    path = []
+
+    def backtrack(start_index):
+        # 1. Base Case: Check if the current path is a complete solution
+        if is_valid_solution(path):
+            results.append(path[:])  # Append a shallow copy of path
+            return
+
+        # 2. Iterate through available choices
+        for i in range(start_index, len(candidates)):
+            # Optional Pruning: Skip invalid choices early
+            if not is_valid_choice(candidates[i], path):
+                continue
+
+            # Choose: Add the candidate to the current path
+            path.append(candidates[i])
+
+            # Explore: Recurse to build the rest of the solution
+            backtrack(i + 1)
+
+            # Unchoose (Backtrack): Remove the candidate to try the next option
+            path.pop()
+
+    backtrack(0)
+    return results
+
+'''
     
 def part2(buttons):
     
-    # def check(i):
-    #     if len(i) > 4:
-    #         return True
+    def check(i):
+        if len(i) <= 4:
+            sums.add(i)
+            return
+        for b in buttons:
+            no = find_no(b, i)
+            
+            if no in sums:
+                continue
+            
+            check(no)
+            
         
-    #     else:
-    #         check(i)
     
-    all_no = list(main(buttons))
-    for i in range(0,10000):
-        if i not in all_no:
-            for button in buttons:
-                new_no = find_no(button, str(i))
-                if len(new_no) <= 4 and new_no not in all_no: 
-                    all_no.append(new_no)
-                    
-    return sum([int(i) for i in all_no])
+    sums = {'0'}
+    check('0')
+    return sum([int(i) for i in sums])
+
 
 if __name__ == '__main__':
     buttons = read_input('day5_inputs.txt')

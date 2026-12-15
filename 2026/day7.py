@@ -54,7 +54,7 @@ def main(inputs):
             letter = matches.group(1)
             point1 = int(matches.group(2))
             point2 = int(matches.group(3))
-            if lpoint1 in loc.keys() and point2 in loc.keys()
+            if point1 in loc.keys() and point2 in loc.keys():
                 coords = ( 0.5 * (point1[0] + point2[0]), 0.5 * (point1[1] + point2[1]))
                 return coords
             elif point1 not in loc.keys():
