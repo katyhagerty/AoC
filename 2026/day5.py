@@ -8,6 +8,7 @@ Created on Mon Dec  7 20:48:26 2026
 
 import itertools
 import re
+from collections import deque
 
 def read_input(path):
     with open(path, 'r') as file:
@@ -92,29 +93,26 @@ def solve_backtracking(candidates):
     
 def part2(buttons):
     
-    def check(i):
-        if len(i) <= 4:
-            sums.add(i)
-            return
+    sums = {'0'}
+    candidates = deque(['0'])
+    
+    while candidates:
+        i = candidates.popleft()
         for b in buttons:
             no = find_no(b, i)
-            
-            if no in sums:
-                continue
-            
-            check(no)
-            
-        
+            if len(no) <= 4 and no not in sums:
+                candidates.append(no)
+                sums.add(i)
     
-    sums = {'0'}
-    check('0')
-    return sum([int(i) for i in sums])
+    return sums
 
 
 if __name__ == '__main__':
     buttons = read_input('day5_inputs.txt')
     # total = sum(main(buttons))
     # print(total)
-    print(part2(buttons))
+    sums = part2(buttons)
+    sums = [int(i) for i in sums]
+    print(sum(set(sums)))
                 
             
